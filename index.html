@@ -1,0 +1,1276 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Peru Espetacular — Cusco & Vale Sagrado</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--gold:#C9A84C;--gold-light:#E8C97A;--dark:#0E0C0A;--dark2:#1A1510;--dark3:#231E17;--cream:#F5EDD8;--muted:#9A8E7A;--text:#E8DCC8;--green:#10b981;--red:#A63D2F;--blue:#2B5F8E;}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--dark);color:var(--text);font-family:'DM Sans',sans-serif;font-weight:300;overflow-x:hidden;}
+
+/* HERO */
+.hero{position:relative;height:100vh;min-height:600px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;overflow:hidden;}
+.hero-bg{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(14,12,10,.3) 0%,rgba(14,12,10,.6) 60%,rgba(14,12,10,1) 100%),url('https://images.unsplash.com/photo-1587595431973-160d0d94add1?w=1600&q=80') center/cover no-repeat;animation:zoom 20s ease-in-out infinite alternate;}
+@keyframes zoom{from{transform:scale(1)}to{transform:scale(1.05)}}
+.hero-badge{position:relative;display:inline-flex;align-items:center;gap:8px;background:rgba(201,168,76,.15);border:1px solid rgba(201,168,76,.3);border-radius:99px;padding:6px 18px;font-size:11px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-light);margin-bottom:24px;animation:fadeUp 1s ease both;}
+.hero h1{position:relative;font-family:'Playfair Display',serif;font-size:clamp(42px,8vw,96px);font-weight:900;line-height:1;letter-spacing:-.02em;color:var(--cream);margin-bottom:8px;animation:fadeUp 1s .1s ease both;}
+.hero h1 em{font-style:italic;color:var(--gold);}
+.hero-sub{position:relative;font-size:clamp(13px,2vw,16px);color:var(--muted);letter-spacing:.15em;text-transform:uppercase;margin-bottom:40px;animation:fadeUp 1s .2s ease both;}
+.hero-stats{position:relative;display:flex;gap:40px;justify-content:center;flex-wrap:wrap;animation:fadeUp 1s .3s ease both;}
+.stat{display:flex;flex-direction:column;align-items:center;gap:4px;}
+.stat-num{font-family:'Playfair Display',serif;font-size:28px;font-weight:700;color:var(--gold);line-height:1;}
+.stat-label{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.12em;}
+.hero-scroll{position:absolute;bottom:32px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--muted);font-size:10px;letter-spacing:.15em;text-transform:uppercase;animation:bounce 2s ease-in-out infinite;}
+@keyframes bounce{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(-8px)}}
+
+/* NAV */
+.sticky-nav{position:sticky;top:0;z-index:100;background:rgba(14,12,10,.92);backdrop-filter:blur(12px);border-bottom:1px solid rgba(201,168,76,.15);padding:0 24px;display:flex;align-items:center;justify-content:space-between;height:56px;}
+.nav-logo{font-family:'Playfair Display',serif;font-size:15px;color:var(--gold);font-style:italic;}
+.nav-links{display:flex;gap:24px;list-style:none;}
+.nav-links a{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);text-decoration:none;transition:color .2s;}
+.nav-links a:hover{color:var(--gold);}
+
+/* MAIN */
+.main{max-width:1000px;margin:0 auto;padding:0 20px;}
+.section-heading{display:flex;align-items:center;gap:16px;margin:64px 0 32px;}
+.section-heading h2{font-family:'Playfair Display',serif;font-size:clamp(22px,4vw,34px);font-weight:700;color:var(--cream);}
+.section-line{flex:1;height:1px;background:linear-gradient(90deg,rgba(201,168,76,.4),transparent);}
+
+/* OVERVIEW */
+.overview-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-bottom:48px;}
+.ov-card{background:var(--dark2);border:1px solid rgba(201,168,76,.12);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:8px;}
+.ov-icon{font-size:24px;}
+.ov-label{font-size:10px;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);}
+.ov-value{font-family:'Playfair Display',serif;font-size:17px;color:var(--cream);font-weight:700;line-height:1.3;}
+
+/* TIMELINE */
+.timeline{position:relative;}
+.timeline::before{content:'';position:absolute;left:28px;top:0;bottom:0;width:1px;background:linear-gradient(to bottom,var(--gold),rgba(201,168,76,.1));}
+.day-group{position:relative;margin-bottom:12px;}
+.day-header{display:flex;align-items:center;gap:14px;cursor:pointer;padding:16px 18px 16px 62px;background:var(--dark2);border:1px solid rgba(201,168,76,.12);border-radius:16px;transition:border-color .2s,background .2s;user-select:none;-webkit-tap-highlight-color:transparent;position:relative;}
+.day-header:hover{border-color:rgba(201,168,76,.3);background:var(--dark3);}
+.day-header.open{border-color:rgba(201,168,76,.35);border-radius:16px 16px 0 0;border-bottom-color:transparent;}
+.day-dot{position:absolute;left:-38px;top:50%;transform:translateY(-50%);width:18px;height:18px;border-radius:50%;background:var(--gold);border:3px solid var(--dark);box-shadow:0 0 0 1px var(--gold);}
+.day-num{font-family:'Playfair Display',serif;font-size:13px;font-weight:700;color:var(--gold);text-transform:uppercase;letter-spacing:.08em;white-space:nowrap;}
+.day-date{font-size:11px;color:var(--muted);white-space:nowrap;}
+.day-title{font-family:'Playfair Display',serif;font-size:15px;font-weight:700;color:var(--cream);flex:1;line-height:1.3;}
+.day-tag{font-size:9px;font-weight:600;text-transform:uppercase;letter-spacing:.1em;padding:4px 10px;border-radius:99px;white-space:nowrap;}
+.tag-normal{background:rgba(74,124,89,.2);color:#6DBF8E;border:1px solid rgba(74,124,89,.3);}
+.tag-big{background:rgba(201,168,76,.2);color:var(--gold-light);border:1px solid rgba(201,168,76,.3);}
+.tag-hard{background:rgba(166,61,47,.2);color:#E07060;border:1px solid rgba(166,61,47,.3);}
+.tag-rest{background:rgba(43,95,142,.2);color:#7BAFD4;border:1px solid rgba(43,95,142,.3);}
+.day-chevron{font-size:12px;color:var(--muted);transition:transform .3s;}
+.day-header.open .day-chevron{transform:rotate(180deg);}
+.day-body{display:none;background:var(--dark2);border:1px solid rgba(201,168,76,.35);border-top:none;border-radius:0 0 16px 16px;overflow:hidden;}
+.day-body.open{display:block;}
+.activity{display:grid;grid-template-columns:90px 1fr;gap:14px;padding:14px 18px;border-bottom:1px solid rgba(255,255,255,.04);}
+.activity:last-child{border-bottom:none;}
+.activity:hover{background:rgba(255,255,255,.02);}
+.act-time{font-size:11px;font-weight:600;color:var(--gold);letter-spacing:.04em;padding-top:2px;line-height:1.4;}
+.act-content{display:flex;flex-direction:column;gap:4px;}
+.act-name{font-size:14px;font-weight:500;color:var(--cream);line-height:1.3;}
+.act-local{font-size:12px;color:var(--muted);line-height:1.4;}
+.act-tip{display:flex;align-items:flex-start;gap:6px;margin-top:6px;background:rgba(201,168,76,.07);border:1px solid rgba(201,168,76,.15);border-radius:8px;padding:8px 10px;font-size:11px;color:var(--gold-light);line-height:1.5;}
+.act-tipb{display:flex;align-items:flex-start;gap:6px;margin-top:6px;background:rgba(43,95,142,.08);border:1px solid rgba(43,95,142,.2);border-radius:8px;padding:8px 10px;font-size:11px;color:#8BBCD8;line-height:1.5;}
+.act-info{display:flex;align-items:flex-start;gap:6px;margin-top:6px;background:rgba(255,255,255,.04);border-radius:8px;padding:8px 10px;font-size:11px;color:var(--muted);line-height:1.5;}
+.act-badges{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px;}
+.badge{font-size:9px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;padding:3px 8px;border-radius:99px;}
+.badge-guide{background:rgba(74,124,89,.2);color:#6DBF8E;border:1px solid rgba(74,124,89,.25);}
+.badge-transport{background:rgba(201,168,76,.12);color:var(--gold);border:1px solid rgba(201,168,76,.2);}
+
+/* HIGHLIGHTS */
+.highlights{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-bottom:48px;}
+.hl-card{background:var(--dark2);border:1px solid rgba(201,168,76,.12);border-radius:20px;overflow:hidden;}
+.hl-img{width:100%;height:190px;object-fit:cover;display:block;}
+.hl-placeholder{width:100%;height:190px;display:flex;align-items:center;justify-content:center;font-size:52px;background:var(--dark3);overflow:hidden;}
+.hl-placeholder .hl-img{width:100%;height:100%;object-fit:cover;}
+.hl-body{padding:16px 18px 20px;}
+.hl-day{font-size:10px;text-transform:uppercase;letter-spacing:.12em;color:var(--gold);font-weight:600;margin-bottom:6px;}
+.hl-title{font-family:'Playfair Display',serif;font-size:18px;font-weight:700;color:var(--cream);margin-bottom:8px;line-height:1.2;}
+.hl-desc{font-size:12px;color:var(--muted);line-height:1.6;}
+
+/* RESTAURANTS */
+.resto-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;margin-bottom:64px;}
+.resto-card{background:var(--dark2);border:1px solid rgba(201,168,76,.1);border-radius:18px;overflow:hidden;transition:border-color .2s,transform .2s;}
+.resto-card:hover{border-color:rgba(201,168,76,.3);transform:translateY(-2px);}
+.resto-img{width:100%;height:160px;object-fit:cover;display:block;background:var(--dark3);}
+.resto-img-placeholder{width:100%;height:160px;display:flex;align-items:center;justify-content:center;font-size:40px;background:var(--dark3);}
+.resto-body{padding:14px 16px 16px;}
+.resto-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;margin-bottom:6px;}
+.resto-name{font-family:'Playfair Display',serif;font-size:16px;font-weight:700;color:var(--cream);line-height:1.2;}
+.resto-rating{display:flex;align-items:center;gap:4px;font-size:12px;font-weight:600;color:var(--gold);white-space:nowrap;flex-shrink:0;}
+.resto-day{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.1em;color:var(--gold);margin-bottom:6px;}
+.resto-desc{font-size:12px;color:var(--muted);line-height:1.6;margin-bottom:10px;}
+.resto-meta{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;}
+.resto-meta-item{font-size:10px;color:var(--muted);background:rgba(255,255,255,.04);border-radius:6px;padding:3px 8px;}
+.resto-actions{display:flex;gap:8px;}
+.btn-maps{display:inline-flex;align-items:center;gap:6px;background:rgba(201,168,76,.12);border:1px solid rgba(201,168,76,.25);border-radius:8px;padding:8px 14px;font-size:11px;font-weight:600;color:var(--gold);text-decoration:none;transition:background .2s;cursor:pointer;}
+.btn-maps:hover{background:rgba(201,168,76,.2);}
+.btn-review{display:inline-flex;align-items:center;gap:5px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:8px;padding:8px 12px;font-size:11px;color:var(--muted);cursor:pointer;transition:background .2s;}
+.btn-review:hover{background:rgba(255,255,255,.08);}
+
+/* REVIEW MODAL */
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:999;align-items:center;justify-content:center;padding:20px;}
+.modal-overlay.open{display:flex;}
+.modal{background:var(--dark2);border:1px solid rgba(201,168,76,.2);border-radius:20px;padding:24px;max-width:480px;width:100%;max-height:80vh;overflow-y:auto;position:relative;}
+.modal-close{position:absolute;top:16px;right:16px;background:rgba(255,255,255,.08);border:none;color:var(--muted);width:30px;height:30px;border-radius:50%;font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center;}
+.modal h3{font-family:'Playfair Display',serif;font-size:20px;color:var(--cream);margin-bottom:16px;padding-right:40px;}
+.review-item{padding:12px 0;border-bottom:1px solid rgba(255,255,255,.06);font-size:12px;color:var(--muted);line-height:1.7;}
+.review-item:last-child{border-bottom:none;}
+.review-stars{color:var(--gold);font-size:11px;margin-bottom:4px;}
+
+/* TIPS */
+.tips-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-bottom:64px;}
+.tip-card{background:var(--dark2);border:1px solid rgba(255,255,255,.06);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:8px;border-left:3px solid var(--gold);}
+.tip-icon{font-size:20px;}
+.tip-title{font-size:13px;font-weight:600;color:var(--cream);}
+.tip-text{font-size:12px;color:var(--muted);line-height:1.6;}
+
+/* FOOTER */
+footer{background:var(--dark2);border-top:1px solid rgba(201,168,76,.12);text-align:center;padding:40px 20px;}
+footer p{font-family:'Playfair Display',serif;font-size:20px;font-style:italic;color:var(--gold);margin-bottom:8px;}
+footer span{font-size:12px;color:var(--muted);}
+
+/* ANIMATIONS */
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+.reveal{opacity:0;transform:translateY(20px);transition:opacity .6s ease,transform .6s ease;}
+.reveal.visible{opacity:1;transform:none;}
+
+/* MOBILE */
+@media(max-width:600px){
+  .nav-links{display:none;}
+  .timeline::before{left:16px;}
+  .day-header{padding:12px 12px 12px 18px;}
+  .day-dot{display:none;}
+  .day-title{font-size:13px;}
+  .activity{grid-template-columns:76px 1fr;gap:10px;}
+  .hero-stats{gap:20px;}
+  .resto-grid{grid-template-columns:1fr;}
+}
+
+/* ── TABS ── */
+.tab-bar{display:flex;gap:0;background:rgba(14,12,10,.95);border-bottom:1px solid rgba(201,168,76,.15);padding:0 24px;position:sticky;top:56px;z-index:99;overflow-x:auto;}
+.tab-btn{background:none;border:none;color:var(--muted);font-family:'DM Sans',sans-serif;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:14px 20px;cursor:pointer;border-bottom:2px solid transparent;transition:all .2s;white-space:nowrap;}
+.tab-btn:hover{color:var(--text);}
+.tab-btn.active{color:var(--gold);border-bottom-color:var(--gold);}
+.tab-panel{display:none;}
+.tab-panel.active{display:block;}
+
+/* ── BUDGET ── */
+.budget-summary{background:var(--dark2);border:1px solid rgba(201,168,76,.15);border-radius:20px;overflow:hidden;margin-bottom:32px;}
+.budget-hero{background:linear-gradient(135deg,#1a1200,#2a1e00);padding:32px;text-align:center;border-bottom:1px solid rgba(201,168,76,.15);}
+.budget-total-label{font-size:11px;text-transform:uppercase;letter-spacing:.15em;color:var(--muted);margin-bottom:8px;}
+.budget-total-num{font-family:'Playfair Display',serif;font-size:56px;font-weight:900;color:var(--gold);line-height:1;}
+.budget-total-num span{font-size:22px;color:var(--muted);}
+.budget-total-sub{font-size:12px;color:var(--muted);margin-top:8px;line-height:1.5;}
+.budget-bars{padding:24px;}
+.budget-bar-row{display:grid;grid-template-columns:180px 1fr 70px;align-items:center;gap:12px;margin-bottom:14px;}
+.budget-bar-label{font-size:12px;color:var(--text);text-align:right;}
+.budget-bar-track{height:8px;background:rgba(255,255,255,.06);border-radius:99px;overflow:hidden;}
+.budget-bar-fill{height:100%;border-radius:99px;background:linear-gradient(90deg,var(--gold),var(--gold-light));transition:width .8s ease;}
+.budget-bar-val{font-size:12px;font-weight:600;color:var(--gold);text-align:left;}
+.budget-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-bottom:32px;}
+.budget-card{background:var(--dark2);border:1px solid rgba(201,168,76,.1);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:8px;}
+.budget-card-top{display:flex;align-items:center;justify-content:space-between;}
+.budget-card-name{font-size:13px;font-weight:600;color:var(--cream);}
+.budget-card-usd{font-family:'Playfair Display',serif;font-size:22px;font-weight:700;color:var(--gold);}
+.budget-card-usd span{font-size:13px;color:var(--muted);}
+.budget-card-strat{font-size:11px;color:var(--muted);line-height:1.6;border-top:1px solid rgba(255,255,255,.06);padding-top:8px;margin-top:4px;}
+.money-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-bottom:64px;}
+.money-card{background:var(--dark2);border:1px solid rgba(255,255,255,.07);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:8px;border-left:3px solid var(--gold);}
+.money-icon{font-size:24px;}
+.money-title{font-size:13px;font-weight:600;color:var(--cream);}
+.money-desc{font-size:12px;color:var(--muted);line-height:1.6;}
+.money-tip{font-size:11px;color:var(--gold-light);background:rgba(201,168,76,.07);border-radius:8px;padding:8px;line-height:1.5;}
+
+/* ── CHECKLIST ── */
+.checklist-container{margin-bottom:64px;}
+.check-phase{margin-bottom:28px;}
+.check-phase-header{display:flex;align-items:center;gap:12px;padding:14px 18px;background:var(--dark2);border:1px solid rgba(201,168,76,.15);border-radius:12px 12px 0 0;border-bottom:none;}
+.check-phase-icon{font-size:18px;}
+.check-phase-title{font-family:'Playfair Display',serif;font-size:16px;font-weight:700;color:var(--cream);}
+.check-phase-count{margin-left:auto;font-size:11px;color:var(--muted);background:rgba(255,255,255,.06);border-radius:99px;padding:3px 10px;}
+.check-items{background:var(--dark2);border:1px solid rgba(201,168,76,.12);border-radius:0 0 12px 12px;overflow:hidden;}
+.check-item{display:flex;align-items:flex-start;gap:14px;padding:14px 18px;border-bottom:1px solid rgba(255,255,255,.04);cursor:pointer;transition:background .15s;-webkit-tap-highlight-color:transparent;}
+.check-item:last-child{border-bottom:none;}
+.check-item:hover{background:rgba(255,255,255,.02);}
+.check-item.checked{opacity:.5;}
+.check-box{width:20px;height:20px;border-radius:6px;border:1.5px solid rgba(201,168,76,.4);flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:12px;margin-top:1px;transition:all .2s;background:transparent;}
+.check-item.checked .check-box{background:var(--green);border-color:var(--green);}
+.check-text{font-size:13px;color:var(--text);line-height:1.6;}
+.check-item.checked .check-text{text-decoration:line-through;color:var(--muted);}
+.check-progress{display:flex;align-items:center;gap:12px;margin-bottom:16px;background:var(--dark2);border:1px solid rgba(255,255,255,.07);border-radius:12px;padding:14px 18px;}
+.check-progress-bar{flex:1;height:6px;background:rgba(255,255,255,.06);border-radius:99px;overflow:hidden;}
+.check-progress-fill{height:100%;background:linear-gradient(90deg,var(--green),#34d399);border-radius:99px;transition:width .4s ease;}
+.check-progress-txt{font-size:12px;font-weight:600;color:var(--text);white-space:nowrap;}
+
+@media(max-width:600px){
+  .budget-bar-row{grid-template-columns:120px 1fr 55px;}
+  .budget-bar-label{font-size:11px;}
+  .tab-btn{padding:12px 14px;font-size:11px;}
+  .budget-total-num{font-size:40px;}
+}
+
+/* ── HOSPEDAGEM ── */
+.hosp-dest { margin-bottom: 48px; }
+.hosp-dest-header { display:flex; align-items:center; gap:14px; margin-bottom:20px; padding-bottom:14px; border-bottom:1px solid rgba(201,168,76,.15); }
+.hosp-dest-emoji { font-size:28px; }
+.hosp-dest-info { flex:1; }
+.hosp-dest-name { font-family:'Playfair Display',serif; font-size:22px; font-weight:700; color:var(--cream); line-height:1.2; }
+.hosp-dest-sub { font-size:12px; color:var(--muted); margin-top:3px; }
+.hosp-dest-nights { font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.1em; color:var(--gold); background:rgba(201,168,76,.1); border:1px solid rgba(201,168,76,.2); border-radius:99px; padding:4px 12px; white-space:nowrap; }
+.hosp-map { width:100%; height:280px; border-radius:16px; border:1px solid rgba(201,168,76,.15); overflow:hidden; margin-bottom:20px; background:var(--dark2); }
+.hosp-map iframe { width:100%; height:100%; border:none; }
+.hosp-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:14px; margin-bottom:16px; }
+.hosp-card { background:var(--dark2); border:1px solid rgba(255,255,255,.07); border-radius:16px; overflow:hidden; transition:border-color .2s,transform .2s; }
+.hosp-card:hover { border-color:rgba(201,168,76,.3); transform:translateY(-2px); }
+.hosp-card-badge { position:absolute; top:10px; left:10px; font-size:9px; font-weight:700; text-transform:uppercase; letter-spacing:.1em; padding:3px 9px; border-radius:99px; }
+.badge-top { background:rgba(201,168,76,.9); color:#000; }
+.badge-budget { background:rgba(16,185,129,.85); color:#000; }
+.badge-luxury { background:rgba(99,102,241,.85); color:#fff; }
+.hosp-card-img { width:100%; height:140px; background:var(--dark3); display:flex; align-items:center; justify-content:center; font-size:36px; position:relative; }
+.hosp-card-body { padding:14px 16px 16px; }
+.hosp-card-top { display:flex; align-items:flex-start; justify-content:space-between; gap:8px; margin-bottom:6px; }
+.hosp-card-name { font-family:'Playfair Display',serif; font-size:15px; font-weight:700; color:var(--cream); line-height:1.2; }
+.hosp-card-rating { display:flex; align-items:center; gap:3px; font-size:12px; font-weight:700; color:var(--gold); white-space:nowrap; flex-shrink:0; }
+.hosp-card-addr { font-size:11px; color:var(--muted); margin-bottom:8px; line-height:1.4; }
+.hosp-card-price { font-size:12px; font-weight:600; color:var(--green); margin-bottom:8px; }
+.hosp-card-review { font-size:11px; color:rgba(232,234,240,.6); line-height:1.6; font-style:italic; margin-bottom:12px; border-left:2px solid rgba(201,168,76,.2); padding-left:10px; }
+.hosp-card-actions { display:flex; gap:8px; }
+.btn-hosp-maps { display:inline-flex; align-items:center; gap:5px; background:rgba(201,168,76,.12); border:1px solid rgba(201,168,76,.25); border-radius:8px; padding:7px 12px; font-size:11px; font-weight:600; color:var(--gold); text-decoration:none; transition:background .2s; }
+.btn-hosp-maps:hover { background:rgba(201,168,76,.22); }
+.btn-booking { display:inline-flex; align-items:center; gap:5px; background:rgba(43,95,142,.15); border:1px solid rgba(43,95,142,.3); border-radius:8px; padding:7px 12px; font-size:11px; font-weight:600; color:#7BAFD4; text-decoration:none; transition:background .2s; }
+.btn-booking:hover { background:rgba(43,95,142,.25); }
+.hosp-tip { background:rgba(201,168,76,.07); border:1px solid rgba(201,168,76,.15); border-radius:10px; padding:12px 14px; font-size:12px; color:var(--gold-light); line-height:1.6; margin-bottom:16px; }
+@media(max-width:600px){ .hosp-map { height:200px; } .hosp-grid { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-badge">✦ Roteiro Definitivo</div>
+  <h1>Cusco &amp;<br><em>Vale Sagrado</em></h1>
+  <div class="hero-sub">Peru Espetacular · 29 Ago — 08 Set</div>
+  <div class="hero-stats">
+    <div class="stat"><div class="stat-num">11</div><div class="stat-label">Dias</div></div>
+    <div class="stat"><div class="stat-num">42</div><div class="stat-label">Atividades</div></div>
+    <div class="stat"><div class="stat-num">5.036m</div><div class="stat-label">Altitude Máx.</div></div>
+    <div class="stat"><div class="stat-num">13</div><div class="stat-label">Restaurantes</div></div>
+  </div>
+  <div class="hero-scroll">▼<br>role para ver</div>
+</section>
+
+<!-- NAV -->
+<nav class="sticky-nav">
+  <div class="nav-logo">Peru Espetacular</div>
+  <ul class="nav-links">
+    <li><a href="#roteiro">Roteiro</a></li>
+    <li><a href="#destaques">Destaques</a></li>
+    <li><a href="#gastronomia">Gastronomia</a></li>
+    <li><a href="#dicas">Dicas</a></li>
+  </ul>
+</nav>
+
+<!-- TAB BAR -->
+<div class="tab-bar">
+  <button class="tab-btn active" onclick="switchTab('roteiro')">🗺️ Roteiro</button>
+  <button class="tab-btn" onclick="switchTab('gastos')">💰 Gastos</button>
+  <button class="tab-btn" onclick="switchTab('checklist')">✅ Checklist</button>
+  <button class="tab-btn" onclick="switchTab('hospedagem')">🏨 Hospedagem</button>
+</div>
+
+<!-- REVIEW MODAL -->
+<div class="modal-overlay" id="modal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <h3 id="modalTitle"></h3>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<!-- TAB: ROTEIRO -->
+<div class="tab-panel active" id="tab-roteiro">
+<div class="main">
+
+  <!-- OVERVIEW -->
+  <div class="section-heading reveal">
+    <h2>Visão Geral</h2><div class="section-line"></div>
+  </div>
+  <div class="overview-grid reveal">
+    <div class="ov-card"><div class="ov-icon">✈️</div><div class="ov-label">Chegada</div><div class="ov-value">29 de Agosto</div></div>
+    <div class="ov-card"><div class="ov-icon">🛫</div><div class="ov-label">Retorno</div><div class="ov-value">08 de Setembro</div></div>
+    <div class="ov-card"><div class="ov-icon">🏔️</div><div class="ov-label">Base principal</div><div class="ov-value">Cusco Centro Histórico</div></div>
+    <div class="ov-card"><div class="ov-icon">⛺</div><div class="ov-label">Pernoites extras</div><div class="ov-value">Aguas Calientes + Ollantaytambo</div></div>
+    <div class="ov-card"><div class="ov-icon">🎒</div><div class="ov-label">Grandes aventuras</div><div class="ov-value">Machu Picchu · Humantay · Rainbow</div></div>
+    <div class="ov-card"><div class="ov-icon">📋</div><div class="ov-label">Documento essencial</div><div class="ov-value">Boleto Turístico — comprar antes</div></div>
+  </div>
+
+  <!-- ROTEIRO -->
+  <div class="section-heading reveal" id="roteiro">
+    <h2>Roteiro Dia a Dia</h2><div class="section-line"></div>
+  </div>
+  <div class="timeline" id="timeline"></div>
+
+  <!-- DESTAQUES -->
+  <div class="section-heading reveal" id="destaques">
+    <h2>Momentos Inesquecíveis</h2><div class="section-line"></div>
+  </div>
+  <div class="highlights reveal">
+    <div class="hl-card">
+      <img class="hl-img" src="imgs/machupichu.jpg" alt="Machu Picchu" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+      <div class="hl-placeholder" style="display:none;background:linear-gradient(135deg,#1a2a1a,#2d4a2d);font-size:52px">🏛️</div>
+      <div class="hl-body"><div class="hl-day">Dia 3 — 31 de Agosto</div><div class="hl-title">Machu Picchu</div><div class="hl-desc">O Grande Dia. Entrada no primeiro horário — santuário antes da multidão. Guia obrigatório para absorver cada detalhe inca.</div></div>
+    </div>
+    <div class="hl-card">
+      <img class="hl-img" src="imgs/rainbow.jpg" alt="Rainbow Mountain" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+      <div class="hl-placeholder" style="display:none;background:linear-gradient(135deg,#2a1a0a,#5a3a1a);font-size:52px">🌈</div>
+      <div class="hl-body"><div class="hl-day">Dia 9 — 06 de Setembro</div><div class="hl-title">Rainbow Mountain</div><div class="hl-desc">Vinicunca a 5.036m + Red Valley. Ritmo de tartaruga. Cavalo disponível na base. O ponto mais alto e mais colorido da viagem.</div></div>
+    </div>
+    <div class="hl-card">
+      <img class="hl-img" src="imgs/humantay.jpg" alt="Lagoa Humantay" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+      <div class="hl-placeholder" style="display:none;background:linear-gradient(135deg,#0a1a2a,#1a3a5a);font-size:52px">💧</div>
+      <div class="hl-body"><div class="hl-day">Dia 7 — 04 de Setembro</div><div class="hl-title">Lagoa Humantay</div><div class="hl-desc">Azul-turquesa absoluto aos pés do nevado. Subida vigorosa que vale cada passo. O cavalo local poupa 80% do esforço.</div></div>
+    </div>
+    <div class="hl-card">
+      <img class="hl-img" src="imgs/maras.jpg" alt="Maras" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+      <div class="hl-placeholder" style="display:none;background:linear-gradient(135deg,#2a1a0a,#8a5a2a);font-size:52px">🧂</div>
+      <div class="hl-body"><div class="hl-day">Dia 2 — 30 de Agosto</div><div class="hl-title">Maras & Moray</div><div class="hl-desc">Terraços agrícolas concêntricos + milhares de poças de sal rosado. Mirante de Taray para as panorâmicas.</div></div>
+    </div>
+    <div class="hl-card">
+      <img class="hl-img" src="imgs/stars.jpg" alt="Céu Estrelado" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+      <div class="hl-placeholder" style="display:none;background:linear-gradient(135deg,#05050f,#0a0a2a);font-size:52px">⭐</div>
+      <div class="hl-body"><div class="hl-day">Dia 3 — Noite em Ollantaytambo</div><div class="hl-title">Céu do Vale Sagrado</div><div class="hl-desc">Um dos céus mais limpos do mundo. Via Láctea no pátio do hotel ou na praça. Experiência que não tem preço.</div></div>
+    </div>
+    <div class="hl-card">
+      <img class="hl-img" src="imgs/andahua.jpg" alt="Andahuaylillas" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+      <div class="hl-placeholder" style="display:none;background:linear-gradient(135deg,#1a1000,#3a2800);font-size:52px">🎨</div>
+      <div class="hl-body"><div class="hl-day">Dia 8 — 05 de Setembro</div><div class="hl-title">Andahuaylillas</div><div class="hl-desc">A "Capela Sistina das Américas". Tetos barrocos e revestimentos em ouro absolutamente impressionantes.</div></div>
+    </div>
+  </div>
+
+  <!-- GASTRONOMIA -->
+  <div class="section-heading reveal" id="gastronomia">
+    <h2>Gastronomia & Experiências</h2><div class="section-line"></div>
+  </div>
+  <div class="resto-grid reveal" id="restoGrid"></div>
+
+  <!-- DICAS -->
+  <div class="section-heading reveal" id="dicas">
+    <h2>Dicas Essenciais</h2><div class="section-line"></div>
+  </div>
+  <div class="tips-grid reveal">
+    <div class="tip-card"><div class="tip-icon">🏔️</div><div class="tip-title">Aclimatação obrigatória</div><div class="tip-text">Dia 1 é só descanso. Evite carnes vermelhas e álcool. Chá de coca ajuda muito. Passos sempre lentos.</div></div>
+    <div class="tip-card"><div class="tip-icon">🎫</div><div class="tip-title">Boleto Turístico</div><div class="tip-text">Compre online antes. Inclui Sacsayhuamán, Ollantaytambo, Pisac e show de danças. Passaporte físico obrigatório.</div></div>
+    <div class="tip-card"><div class="tip-icon">🎒</div><div class="tip-title">Bagagem no trem</div><div class="tip-text">Limite de 5kg por mochila no IncaRail/PeruRail. Malas grandes ficam no depósito do hotel em Cusco.</div></div>
+    <div class="tip-card"><div class="tip-icon">🐴</div><div class="tip-title">Use o cavalo!</div><div class="tip-text">Em Humantay e Rainbow Mountain, alugue cavalo dos moradores locais. Poupa 80% do esforço. Sem vergonha!</div></div>
+    <div class="tip-card"><div class="tip-icon">🌬️</div><div class="tip-title">Rainbow Mountain</div><div class="tip-text">5.036m de altitude. Ritmo de tartaruga. Respire fundo. Casaco corta-vento essencial. Saída às 04h.</div></div>
+    <div class="tip-card"><div class="tip-icon">🦺</div><div class="tip-title">Machu Picchu</div><div class="tip-text">Passaporte físico + ingresso na fila. Sem mochilas gigantes. Bastões precisam de ponta de borracha.</div></div>
+    <div class="tip-card"><div class="tip-icon">👜</div><div class="tip-title">Segurança</div><div class="tip-text">No Mercado de San Pedro, atenção redobrada com bolsas e mochilas. Prefira mochila na frente.</div></div>
+    <div class="tip-card"><div class="tip-icon">💎</div><div class="tip-title">Compras inteligentes</div><div class="tip-text">Alpaca original em Chinchero (das tecelãs). Prata legítima em Pisac com ótimo preço. Negocie com educação.</div></div>
+    <div class="tip-card"><div class="tip-icon">🌙</div><div class="tip-title">Sono estratégico</div><div class="tip-text">Durma cedo antes de Machu Picchu, Humantay e Rainbow. Despertador na madrugada nesses três dias.</div></div>
+    <div class="tip-card"><div class="tip-icon">🍫</div><div class="tip-title">ChocoMuseu</div><div class="tip-text">Workshop "Da Semente à Barra" no Dia 10. Divertido e relaxante após todas as grandes aventuras.</div></div>
+    <div class="tip-card"><div class="tip-icon">🚕</div><div class="tip-title">Transporte</div><div class="tip-text">Sempre táxi oficial. Suba de táxi para San Cristóbal e San Blas para poupar os pulmões na altitude.</div></div>
+    <div class="tip-card"><div class="tip-icon">✈️</div><div class="tip-title">Aeroporto</div><div class="tip-text">2h30 de antecedência para voos internacionais. Deixe as malas prontas na noite anterior.</div></div>
+  </div>
+
+</div>
+
+<footer>
+  <p>"Não é sobre o destino, é sobre a jornada."</p>
+  <span>Cusco & Vale Sagrado · Agosto–Setembro 2025</span>
+</footer>
+
+</div><!-- /tab-roteiro -->
+
+<!-- TAB: GASTOS -->
+<div class="tab-panel" id="tab-gastos">
+<div class="main">
+  <div class="section-heading" style="margin-top:40px">
+    <h2>Previsão de Gastos</h2><div class="section-line"></div>
+  </div>
+  <div class="budget-summary">
+    <div class="budget-hero">
+      <div class="budget-total-label">Total estimado por pessoa</div>
+      <div class="budget-total-num">$1.740 <span>USD</span></div>
+      <div class="budget-total-sub">Economia de $420 com as otimizações aplicadas · Para 2 pessoas: ~$3.480</div>
+    </div>
+    <div class="budget-bars" id="budgetBars"></div>
+  </div>
+
+  <div class="section-heading" style="margin-top:48px">
+    <h2>Detalhamento por Categoria</h2><div class="section-line"></div>
+  </div>
+  <div class="budget-cards" id="budgetCards"></div>
+
+  <div class="section-heading" style="margin-top:48px">
+    <h2>Dinheiro & Cartões</h2><div class="section-line"></div>
+  </div>
+  <div class="money-grid">
+    <div class="money-card">
+      <div class="money-icon">💳</div>
+      <div class="money-title">Cartão Global (Principal)</div>
+      <div class="money-desc">Wise, Nomad ou C6 Global. Sem IOF, câmbio real. Use para hospedagem, restaurantes premium e compras maiores. Solicite com antecedência — o cartão físico demora.</div>
+      <div class="money-tip">✦ Carregue em dólares nos dias de queda do câmbio</div>
+    </div>
+    <div class="money-card">
+      <div class="money-icon">💵</div>
+      <div class="money-title">Dólares em Espécie</div>
+      <div class="money-desc">Leve $300–$400 USD em espécie para trocar por Soles na Av. El Sol (Cusco). As casas de câmbio locais oferecem taxa melhor que o aeroporto.</div>
+      <div class="money-tip">⚠️ Notas novas, sem rasgos, carimbo ou rasuras — Peru rejeita notas danificadas</div>
+    </div>
+    <div class="money-card">
+      <div class="money-icon">🪙</div>
+      <div class="money-title">Soles Peruanos (PEN)</div>
+      <div class="money-desc">Para táxis locais, mercados, menus do dia, gorjetas e pequenas compras. Troque na Av. El Sol no Dia 1, logo após o check-in.</div>
+      <div class="money-tip">✦ 1 USD ≈ 3,7 PEN · Menu do dia: 15–25 PEN</div>
+    </div>
+    <div class="money-card">
+      <div class="money-icon">🆘</div>
+      <div class="money-title">Cartão de Crédito (Emergência)</div>
+      <div class="money-desc">Mantenha um cartão de crédito tradicional como backup. Ative o aviso de viagem internacional no app antes de embarcar.</div>
+      <div class="money-tip">✦ Avise o banco sobre a viagem — alguns bloqueiam transações no exterior</div>
+    </div>
+  </div>
+</div>
+</div><!-- /tab-gastos -->
+
+<!-- TAB: CHECKLIST -->
+<div class="tab-panel" id="tab-checklist">
+<div class="main">
+  <div class="section-heading" style="margin-top:40px">
+    <h2>Checklist Cronológico</h2><div class="section-line"></div>
+  </div>
+  <div class="checklist-container" id="checklistContainer"></div>
+</div>
+</div><!-- /tab-checklist -->
+
+<script>
+// ── RESTAURANTS DATA ──────────────────────────────────────────────────────────
+var RESTOS = [
+  {
+    name:'Morena Peruvian Kitchen',
+    day:'Dia 1 — Almoço de chegada',
+    desc:'Vista espetacular da Plaza de Armas. Culinária peruana moderna e refinada. Trout tacos premiados e ceviche clássico. Um dos melhores de Cusco.',
+    emoji:'🌅',
+    img:'https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=500&q=80',
+    address:'Portal Harinas 181, Plaza de Armas, Cusco',
+    hours:'12:00 – 23:00 (todos os dias)',
+    rating:'4.7',
+    tip:'Tableside cocktails e vista para toda a praça. Peça o pork belly ou o ceviche clássico.',
+    mapsUrl:'https://maps.google.com/?q=-13.5158391,-71.9789673',
+    reviews:['Absolutely incredible. Went to Maido in Lima and this place is right up there. The trout tacos were amazingly flavorful, especially with the spicy salsas. 10/10.','Beautifully plated dishes comparable to Michelin. The octopus and ceviche were highlights. Tableside crafted cocktails make the experience even more special.','Best restaurant I ate in all of Peru. The flavors melt in your mouth. The fish tacos were the best I have ever had.']
+  },
+  {
+    name:'LIMBUS RestoBar',
+    day:'Dia 1 — Jantar Rooftop',
+    desc:'Vista panorâmica deslumbrante de Cusco iluminada. Drinks e petiscos com a cidade toda aos seus pés. Subida íngreme mas vale muito.',
+    emoji:'🌃',
+    img:'https://images.unsplash.com/photo-1551632436-cbf8dd35adfa?w=500&q=80',
+    address:'C. Pasñapakana 133, Cusco',
+    hours:'09:00 – 00:00 (todos os dias)',
+    rating:'4.4',
+    tip:'Suba de táxi para poupar os pulmões. A vista é o atrativo principal — vá num dia claro.',
+    mapsUrl:'https://maps.google.com/?q=-13.513975600000002,-71.9741013',
+    reviews:["What an amazing place — the big plus are the views from the balcony. Prices are reasonable for such majestic views. Worth a good relaxing time over a drink.","One of the best views of Cusco city. The old town is right in front of you with a panoramic view of all surrounding mountains. Come on a sunny day and you'll be rewarded with print-worthy photos."]
+  },
+  {
+    name:"L'atelier Café Concept",
+    day:'Dia 2 — Café em San Blas',
+    desc:'Varanda icônica com vista para as ruelas de pedra de San Blas. Atmosfera charmosa, bolos deliciosos e tés artesanais. O café mais charmoso de Cusco.',
+    emoji:'☕',
+    img:'https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=500&q=80',
+    address:'Atoqsaykuchi 605 A, San Blas, Cusco',
+    hours:'08:10 – 19:00 (Dom: 09:00 – 17:00)',
+    rating:'4.6',
+    tip:'Café é no andar de cima — o térreo é boutique. Reserve o lugar na janela com vista para a ruela.',
+    mapsUrl:'https://maps.google.com/?q=-13.513516599999999,-71.9763244',
+    reviews:["This cafe is so cute! The cafe is upstairs. The view is amazing and has a lot of character. I had the croissant sandwich — delicious! Staff was very kind and friendly.","Very charming café with a large assortment of teas, cakes and cookies. Only a few tables including two window tables, one with an amazing view of the street. The decoration is charming."]
+  },
+  {
+    name:'Indio Feliz',
+    day:'Dia 2 — Noite em Aguas Calientes',
+    desc:'Jantar charmoso antes de Machu Picchu. Fusão franco-peruana. Trutas e pratos de alpaca excepcionais. Ambiente acolhedor e atendimento impecável.',
+    emoji:'🍃',
+    img:'https://images.unsplash.com/photo-1544025162-d76694265947?w=500&q=80',
+    address:'Pje. Lloque Yupanqui 103, Aguas Calientes',
+    hours:'12:00 – 22:00 (todos os dias)',
+    rating:'4.6',
+    tip:'Peça o menu set — porção generosa para 2 pessoas. Não se apresse, o serviço pode ser lento.',
+    mapsUrl:'https://maps.google.com/?q=-13.154355899999999,-72.52498109999999',
+    reviews:['Amazing restaurant providing French-Peruvian fusion food. I suggest going with ample time. The set menu is worth it — one order is sufficient for 2 people. Absolutely delicious.','Fantastic food at Aguas Calientes. It is a fine restaurant that just happens to be in a tourist town. Steamed trout and alpaca steak were both excellent.']
+  },
+  {
+    name:'The Tree House',
+    day:'Dia 3 — Almoço pós Machu Picchu',
+    desc:'Varanda suspensa no meio da vegetação exuberante. Ambiente secreto e tranquilo, longe do barulho da cidade. Melhor lomo saltado de Aguas Calientes.',
+    emoji:'🌿',
+    img:'https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=500&q=80',
+    address:'Jr. Huanacaure 105, Aguas Calientes',
+    hours:'Consulte no local',
+    rating:'4.6',
+    tip:'Fora da rua principal — suba as escadas. Vale a caminhada. Peça a panceta ahumada.',
+    mapsUrl:'https://maps.google.com/?q=-13.1537636,-72.5261278',
+    reviews:['We ate dinner here after our early morning tour at Machu Picchu. Off the main square and up some stairs — a calm reprieve from a busy day. The pork main dish was delicious. What a hidden gem!','Excellent restaurant. Just off Main Street, so a nice find and much better than the tourist places in the center. Awesome service and atmosphere.']
+  },
+  {
+    name:'Café Mayu',
+    day:'Dia 4 — Almoço na estação',
+    desc:'Localizado na histórica estação de trem de Ollantaytambo. Ambiente relaxante e cafés de grão andino excepcionais. Empanadas de frango para não perder.',
+    emoji:'🚂',
+    img:'https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?w=500&q=80',
+    address:'Estación de Tren s/n, Av. Ferrocarril, Ollantaytambo',
+    hours:'05:00 – 21:00 (todos os dias)',
+    rating:'4.2',
+    tip:'Verifique o pedido antes de fechar a conta. Aberto desde as 5h — ótimo antes de pegar o trem cedo.',
+    mapsUrl:'https://maps.google.com/?q=-13.2630395,-72.2704148',
+    reviews:['A nice place to enjoy by the train track. Very good service, nice decoration, a good selection on their menu.','A must try before getting on your train. The chicken sandwich is simply sublime — one of the best I have ever had. The cheesecake is amazing too.']
+  },
+  {
+    name:'Museo del Pisco',
+    day:'Dia 4 — Noite do Pisco',
+    desc:'Bar-museu dedicado ao Pisco. Degustação guiada com 6 coquetéis. Aprenda sobre as uvas puras, acholados e aromáticas. Experiência única e educativa.',
+    emoji:'🥃',
+    img:'https://images.unsplash.com/photo-1470337458703-46ad1756a187?w=500&q=80',
+    address:'Sta. Catalina Ancha 398, Cusco',
+    hours:'12:00 – 23:00 (todos os dias)',
+    rating:'4.5',
+    tip:'Peça o tasting de 120 soles — inclui 6 coquetéis diferentes. Gerson, o bartender, é fera!',
+    mapsUrl:'https://maps.google.com/?q=-13.516890400000001,-71.9762157',
+    reviews:['We are both from the wine industry and knew very little about Pisco. The tasting was a fantastic experience — Gerson explained everything in great detail. Highly recommend!','Fantastic place! The concept of a museum paired with a bar is just too good! For 50 SOL you can even get a cocktail making class to do your own pisco sour.']
+  },
+  {
+    name:'Restaurante Tunupa Urubamba',
+    day:'Dia 5 — Almoço premium no Vale',
+    desc:'Buffet de alta gastronomia andina com mesas de frente para o Rio Urubamba e jardins exuberantes. Carnes, quinoas e sobremesas locais. O melhor buffet do Vale Sagrado.',
+    emoji:'🌊',
+    img:'https://images.unsplash.com/photo-1466978913421-dad2ebd01d17?w=500&q=80',
+    address:'Carretera a Maras, Urubamba',
+    hours:'12:30 – 15:30 (todos os dias)',
+    rating:'4.5',
+    tip:'Só funciona no almoço. Reserve antes se for em grupo. Vista dos jardins é deslumbrante.',
+    mapsUrl:'https://maps.google.com/?q=-13.2873115,-72.1541824',
+    reviews:['Open buffet restaurant with delicious food. Salad bar was very rich. The restaurant is beautifully decorated and the attention was exceptional.','Such amazing food and service! They were gracious enough to seat us for lunch even though we arrived a couple minutes before they closed. Everyone was so welcoming and kind.']
+  },
+  {
+    name:'Ulrike\'s Cafe — Pisac',
+    day:'Dia 5 — Café em Pisac',
+    desc:'Café charmoso com pátio interno em Pisac. Tortas caseiras, massas artesanais e cafés de grão local. Ambiente familiar e aconchegante entre as compras.',
+    emoji:'🌸',
+    img:'https://images.unsplash.com/photo-1448907503123-67254d59ca4f?w=500&q=80',
+    address:'Manuel Prado 613, Písac',
+    hours:'10:00 – 22:00 (todos os dias)',
+    rating:'4.4',
+    tip:'Peça o cheesecake de maracujá — o melhor da região segundo quem foi. Ambiente super relaxante.',
+    mapsUrl:'https://maps.google.com/?q=-13.4213574,-71.851016',
+    reviews:['Delicious, wholesome food with a cozy home vibe! The restaurant smelled of freshly baked cake. The maracuya cheesecake was the best I have ever had. Will definitely be back!','Lovely family run place. Huge wood fire, the family cooking with interesting methods to watch. Lovely surprise!']
+  },
+  {
+    name:'Cicciolina',
+    day:'Dia 6 — Almoço requintado',
+    desc:'Culinária mediterrânea andina espetacular no 2º andar do centro histórico. Massas frescas artesanais, pratos com influência italiana e peruana. Uma das melhores experiências de Cusco.',
+    emoji:'🍋',
+    img:'https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=500&q=80',
+    address:'C. Palacio 110, Cusco (2º andar)',
+    hours:'12:30 – 21:15 (todos os dias)',
+    rating:'4.6',
+    tip:'⚠️ Reserve com dias de antecedência! Peça a tagliatelle com ragout de cordeiro — sensacional.',
+    mapsUrl:'https://maps.google.com/?q=-13.515995199999999,-71.9765676',
+    reviews:['This place! Please try it — you will not regret it. Everything is well priced, beautifully presented, and served proper. The octopus and causa were highlights. Best octopus I have ever had.','Five stars without hesitation! The best restaurant we visited in Cusco by far. Tagliatelle with lamb ragout — absolutely out of this world. Rich, perfectly al dente cooked.']
+  },
+  {
+    name:'Carpe Diem Cucina Italiana',
+    day:'Dia 8 — Jantar de energia',
+    desc:'A melhor cucina italiana de Cusco. Massas frescas diárias, pizzas e risotos artesanais. Rating impressionante de 4.8. Perfeito para carregar energia antes da Rainbow Mountain.',
+    emoji:'🍝',
+    img:'https://images.unsplash.com/photo-1572453800999-e8d2d1589b7c?w=500&q=80',
+    address:'C. Plateros 361, Cusco',
+    hours:'12:00 – 23:00 (Dom até 22:00)',
+    rating:'4.8',
+    tip:'Reserve com antecedência no jantar. Peça as massas frescas — são feitas no dia. O risoto de quinoa é especial.',
+    mapsUrl:'https://maps.google.com/?q=-13.515935599999999,-71.9802833',
+    reviews:['If you are craving Italian food in Cusco, this is undoubtedly the best option in town. Their standout feature is the pasta, prepared fresh daily and cooked to perfection. Service exceptional.','The pasta dishes were fantastic quality. Some of the best sauces I have had at a restaurant — raw from-scratch quality that is hard to find. Highly recommended.']
+  },
+  {
+    name:"Paddy's Irish Pub",
+    day:'Dia 9 — Celebração do sucesso',
+    desc:'O pub irlandês mais alto do mundo, colado na Plaza de Armas. Cervejas artesanais, drinks e boa energia para celebrar o fim das grandes aventuras. Vista para a praça do andar de cima.',
+    emoji:'🍺',
+    img:'https://images.unsplash.com/photo-1575037614876-c38a4d44f5b8?w=500&q=80',
+    address:'Triunfo 124, Cusco (próximo à Plaza de Armas)',
+    hours:'10:00 – 01:00 (todos os dias)',
+    rating:'4.5',
+    tip:'Suba para o andar de cima na janela — vista perfeita para a praça. Susan e Richard são ótimos!',
+    mapsUrl:'https://maps.google.com/?q=-13.516696699999999,-71.9775403',
+    reviews:['One of our favorite hangouts. Food is delicious, great steak sandwich. Service from Susan and Richard is amazing.','A nice friendly pub. The interior was old pub style. Bar staff were fun and cheerful. Burgers and IPA. Prices are great. A good place for a feed and drinks!']
+  },
+  {
+    name:'Chicha por Gastón Acurio ⭐',
+    day:'Dia 10 — Grande jantar de encerramento',
+    desc:'O restaurante mais famoso e premiado de Cusco. Culinária peruana contemporânea criada pelo chef mais renomado do Peru. Uma experiência gastronômica que encerra a viagem com perfeição.',
+    emoji:'👨‍🍳',
+    img:'https://images.unsplash.com/photo-1551218808-94e220e084d2?w=500&q=80',
+    address:'Plaza Regocijo 261, Cusco (2º andar)',
+    hours:'12:00 – 22:30 (todos os dias)',
+    rating:'4.4',
+    tip:'⚠️ RESERVA OBRIGATÓRIA com antecedência! Peça o ceviche clássico ou o Lomo Saltado. Pork belly é imperdível.',
+    mapsUrl:'https://maps.google.com/?q=-13.5171485,-71.9805909',
+    reviews:['Definitely deserve the 5 stars. If you are in Cusco, do not miss it. Fabulous Peruvian dishes, very delicious and presented very nicely. Excellent service and hospitality!','An absolutely outstanding experience. The ceviche is fresh and perfectly executed, the arroz chaufa is one of the best I have had — comforting, refined, and deeply Peruvian. Customer service 10/10.']
+  },
+  {
+    name:'ChocoMuseo',
+    day:'Dia 10 — Workshop matinal',
+    desc:'Workshop prático "Da Semente à Barra". Crie seus próprios chocolates com cacau andino premium. Experiência educativa, divertida e deliciosa para fechar a viagem.',
+    emoji:'🍫',
+    img:'https://images.unsplash.com/photo-1481391319762-47dff72954d9?w=500&q=80',
+    address:'Plaza Regocijo, Cusco',
+    hours:'09:00 – 19:30 (todos os dias)',
+    rating:'4.4',
+    tip:'Reserve o workshop com antecedência pelo Get Your Guide ou direto no local. Dura ~2 horas.',
+    mapsUrl:'https://maps.google.com/?q=-13.5166851,-71.9800708',
+    reviews:['We did the 2-hour chocolate making class — a brilliant experience and a must do in Cusco! The purity of the chocolate is second to none and you leave with a bag full of chocolate.','The workshop is absolutely amazing. You learn about the history of chocolate and get to make your own from scratch. Will not regret it.']
+  }
+];
+
+// ── ITINERARY DATA ─────────────────────────────────────────────────────────────
+var ITINERARY = [
+  {dia:'DIA 1',data:'29/08',title:'Chegada em Cusco — Aclimatação',tag:'tag-normal',tagLabel:'Aclimatação',acts:[
+    {time:'07:00–08:30',name:'Desembarque e Transfer',local:'Aeroporto → Hotel no Centro Histórico',transport:'Táxi oficial ou transfer',info:'Voo chega cedo. Mantenha os passos lentos.'},
+    {time:'08:30–12:00',name:'Early Check-in e Descanso',local:'Quarto do Hotel — Aclimatação obrigatória',info:'Essencial garantir a entrada antecipada no hotel.'},
+    {time:'12:00–13:30',name:'Almoço Leve com Vista',local:'Morena Peruvian Kitchen ou Limbus RestoBar',tip:'Vista deslumbrante para a Plaza de Armas. Evite pratos pesados.',info:'Evite carnes vermelhas e álcool hoje.'},
+    {time:'13:30–15:30',name:'Catedral de Cusco',local:'Visita interna à Catedral principal',guide:'Opcional',transport:'Caminhada',info:'Ingresso pago à parte na porta.'},
+    {time:'15:30–17:30',name:'Mercado de San Pedro',local:'Corredores de artesanato e frutas',tipb:'OPÇÃO: Tomar um chá de Muña em um café local',info:'Atenção redobrada com bolsas e mochilas.'},
+    {time:'18:00–20:30',name:'Pôr do Sol & Jantar no Rooftop',local:'LIMBUS RestoBar ou San Cristóbal El Restaurante',tip:'Vista panorâmica de Cusco iluminada. Suba de táxi.',transport:'Táxi',info:'Suba de táxi para poupar os pulmões na altitude.'}
+  ]},
+  {dia:'DIA 2',data:'30/08',title:'Cusco Cultural → Maras & Moray → Trem para Aguas Calientes',tag:'tag-normal',tagLabel:'Cultural + Deslocamento',acts:[
+    {time:'08:30–10:30',name:'Qorikancha — Templo do Sol',local:'Bases incas do convento dominicano',guide:'Recomendado',transport:'Caminhada',info:'Comprar bilhete direto na bilheteria local.'},
+    {time:'10:30–12:00',name:'Ladeiras de San Blas & Café',local:"L'atelier Café Concept — varanda para as ruelas",tip:'Café charmoso com vista icônica para San Blas. O térreo é boutique — o café é no andar de cima.',info:'San Blas tem subidas; vá parando para fotos.'},
+    {time:'12:00–15:30',name:'Maras e Moray',local:'Terraços concêntricos + Poças de sal',guide:'Sim',transport:'Carro Privado',tipb:'PARADA: Mirante de Taray para fotos panorâmicas',info:'Leve apenas mochila de costas. Malas ficam no hotel.'},
+    {time:'15:30–16:30',name:'Deslocamento até a Estação',local:'Trajeto final até a estação de trem',transport:'Carro Privado',info:'Chegar 30 min antes do embarque.'},
+    {time:'16:36 ou 19:04',name:'Trem para Aguas Calientes',local:'IncaRail / PeruRail',transport:'Trem',info:'Limite de 5kg por mochila no trem.'},
+    {time:'Noite',name:'Jantar no Indio Feliz',local:'Aguas Calientes',tip:'Fusão franco-peruana. Trutas e alpaca incríveis. Peça o set menu.',info:'Durma cedo. O despertador vai tocar antes do amanhecer.'}
+  ]},
+  {dia:'DIA 3',data:'31/08',title:'MACHU PICCHU → Ollantaytambo & Céu Estrelado',tag:'tag-big',tagLabel:'⭐ Grande Dia',acts:[
+    {time:'05:15–05:40',name:'Subida ao Santuário',local:'Fila + Ônibus Consettur até a portaria',info:'Tenha o passaporte físico e o ingresso em mãos.'},
+    {time:'06:00–10:00',name:'MACHU PICCHU',local:'Circuito contratado no primeiro horário',guide:'Obrigatório',info:'Sem mochilas gigantes ou bastões sem ponta de borracha.'},
+    {time:'10:30–13:30',name:'Almoço — The Tree House',local:'Varanda suspensa no meio da vegetação',tip:'Longe do barulho. Suba as escadas. Peça a panceta ahumada.',transport:'Ônibus + Caminhada'},
+    {time:'14:30 ou 16:00',name:'Trem de Retorno',local:'Vagões panorâmicos até Ollantaytambo',transport:'Trem',info:'Vista do rio Urubamba ao longo dos trilhos.'},
+    {time:'Noite',name:'Pernoite & Céu Estrelado',local:'Ollantaytambo',tip:'Via Láctea no pátio do hotel ou praça. Um dos céus mais limpos do mundo.',info:'Tire fotos das estrelas — experiência única.'}
+  ]},
+  {dia:'DIA 4',data:'01/09',title:'Fortaleza de Ollantaytambo → Ñaupa Iglesia → Noite do Pisco',tag:'tag-normal',tagLabel:'Arqueologia',acts:[
+    {time:'08:30–11:30',name:'Fortaleza de Ollantaytambo',local:'Templo do sol + terrazas colossais',guide:'Sim',transport:'Caminhada',info:'Ingresso incluso no Boleto Turístico.'},
+    {time:'11:30–13:00',name:'Almoço — Café Mayu',local:'Estação histórica de trem',tip:'Ambiente relaxante. Cafés de grão andino. Empanadas imperdíveis.',info:'Verifique o pedido antes de fechar a conta.'},
+    {time:'13:00–16:00',name:'Portal de Ñaupa Iglesia',local:'Altar e portal místico esculpido na caverna',transport:'Táxi local',tipb:'OPÇÃO B: Descanso nos jardins do hotel se sentir cansaço',info:'Muito menos cansativo que a trilha de Perolniyoc.'},
+    {time:'16:00–17:30',name:'Retorno para Cusco',local:'Hotel base em Cusco',transport:'Carro Privado ou Colectivo',info:'Recupere suas malas grandes deixadas no depósito.'},
+    {time:'18:30–21:00',name:'Noite do Pisco — Museo del Pisco',local:'Degustação guiada de Pisco Sour',tip:'Peça o tasting de 120 soles com 6 coquetéis. Educativo e delicioso!',info:'Aprenda a diferença entre uvas puras, acholados e aromáticas.'}
+  ]},
+  {dia:'DIA 5',data:'02/09',title:'Chinchero + Pisac + Ruínas do Vale Sagrado',tag:'tag-normal',tagLabel:'Vale Sagrado',acts:[
+    {time:'08:30–10:30',name:'Cultura Viva em Chinchero',local:'Tintura natural da lã de Alpaca',transport:'Carro Privado ou Tour',info:'Melhor lugar para comprar casacos de alpaca originais das próprias tecelãs.'},
+    {time:'11:00–13:00',name:'Mercado de Prata de Pisac',local:"Pratas legítimas + Café no Ulrike's",tip:'Prata com excelente preço e pureza. Negocie com educação.',transport:'Carro Privado'},
+    {time:'13:00–14:30',name:'Almoço — Tunupa Urubamba',local:'Buffet premium com vista para o Rio',tip:'Mesas de frente para jardins e o Urubamba. Alta gastronomia andina.',transport:'Carro Privado',info:'Buffet farto com carnes, quinoas e sobremesas locais.'},
+    {time:'14:30–16:30',name:'Ruínas de Pisac',local:'Mirantes do cemitério inca e terraços',guide:'Sim',transport:'Carro Privado',tipb:'OPÇÃO B: Focar só no vale se não quiser subir degraus hoje'},
+    {time:'16:30–17:30',name:'Retorno para Cusco',local:'Noite livre para descansar',transport:'Carro Privado',info:'Dia longo — ideal para deitar cedo.'}
+  ]},
+  {dia:'DIA 6',data:'03/09',title:'Arqueologia Imperial + Museu MAP + Show Nativo',tag:'tag-normal',tagLabel:'Cusco Cultural',acts:[
+    {time:'09:00–12:30',name:'Arqueologia Imperial',local:"Sacsayhuamán + Q'enqo + Puka Pukara",guide:'Sim',transport:'City Tour ou Táxi',info:'O corpo já está adaptado à altitude. Visita fluida.'},
+    {time:'13:00–14:30',name:'Almoço — Cicciolina',local:'Mediterrânea andina espetacular — 2º andar',tip:'⚠️ Reserve com antecedência! Tagliatelle com ragout de cordeiro é revelação.',info:'Uma das melhores experiências gastronômicas de Cusco.'},
+    {time:'14:30–16:30',name:'Museu de Arte Pré-Colombiana (MAP)',local:'Linda mansão colonial com pátio zen',transport:'Caminhada',info:'Fotografe a famosa Pedra dos 12 Ângulos na rua lateral.'},
+    {time:'16:30–18:30',name:'Tarde Livre e Relaxamento',local:'Compras, caminhada ou massagem',tip:'Café de la Paz na pracinha de San Blas para desacelerar.'},
+    {time:'19:00–20:30',name:'Show de Cultura Nativa',local:'Centro Qosqo de Arte Nativa',info:'Coberto pelo Boleto Turístico Integral.'}
+  ]},
+  {dia:'DIA 7',data:'04/09',title:'LAGOA HUMANTAY — Desafio Físico',tag:'tag-hard',tagLabel:'🔥 Trilha',acts:[
+    {time:'04:30–08:00',name:'Deslocamento de Madrugada',local:'Cusco → Mollepata → Soraypampa',guide:'Sim',transport:'Van de Agência',info:'Vá bem agasalhada. O início da manhã nas montanhas é congelante.'},
+    {time:'08:30–13:00',name:'LAGOA HUMANTAY',local:'Subida vigorosa até o nevado e à lagoa azul-turquesa',guide:'Sim',transport:'A pé ou Cavalo',tip:'O cavalo poupa 80% do esforço da subida. Alugue com os moradores na base. Use sem hesitar!',info:'Azul-turquesa que vai ficar na memória para sempre.'},
+    {time:'13:00–17:00',name:'Almoço e Retorno',local:'Almoço buffet rústico incluso + viagem de volta',transport:'Van de Agência',info:'Durma na van durante o retorno — você vai precisar.'},
+    {time:'Noite',name:'Jantar de Conforto',local:'Caldos quentes e repouso absoluto',info:'Noite crítica para as pernas descansarem.'}
+  ]},
+  {dia:'DIA 8',data:'05/09',title:'Recuperação + Andahuaylillas + Energia para Rainbow',tag:'tag-rest',tagLabel:'Recuperação',acts:[
+    {time:'10:00–12:00',name:'Manhã de Recuperação',local:'Sem despertador — acorde naturalmente',info:'Nenhum compromisso antes das 11h da manhã.'},
+    {time:'12:00–15:30',name:'Andahuaylillas — "Capela Sistina"',local:'Igreja de San Pedro Apóstol',guide:'Sim',transport:'Carro Privado / Táxi',tipb:'OPÇÃO: Ruínas de Pikillacta e canais de Tipón no Vale do Sul',info:'Tetos barrocos e revestimentos em ouro absolutamente impressionantes.'},
+    {time:'15:30–18:00',name:'Tarde Livre em Cusco',local:'Retorno, banho e organização',transport:'Carro Privado',info:'Deixe as roupas do dia seguinte já prontas.'},
+    {time:'Noite',name:'Jantar — Carpe Diem',local:'Massas e risotos artesanais italianos',tip:'Rating 4.8 — o melhor da cidade. Risoto de quinoa é especial. Reserve!',info:'Carboidratos são o melhor combustível para a Rainbow Mountain.'}
+  ]},
+  {dia:'DIA 9',data:'06/09',title:'RAINBOW MOUNTAIN + RED VALLEY — 5.036 metros',tag:'tag-hard',tagLabel:'🏆 Ponto Mais Alto',acts:[
+    {time:'04:00–07:30',name:'Viagem até a Montanha',local:'Cusco → Café → Base de Phulawasipata',guide:'Sim',transport:'Van de Agência',info:'O ponto mais alto da viagem: 5.036 metros de altitude.'},
+    {time:'08:00–12:30',name:'RAINBOW MOUNTAIN + RED VALLEY',local:'Trilha Vinicunca + paisagens vermelhas de Marte',guide:'Sim',transport:'A pé ou Cavalo',tip:'Ritmo de tartaruga. Respire fundo. Casaco corta-vento essencial. Cavalo disponível para a primeira metade.',info:'Sensação de estar em outro planeta. Vale cada passo.'},
+    {time:'12:30–17:00',name:'Almoço e Retorno',local:'Almoço com o grupo + estrada de volta',transport:'Van de Agência',info:'Missão cumprida. Descanse no trajeto de volta.'},
+    {time:'Noite',name:"Celebração — Paddy's Irish Pub",local:"O pub irlandês mais alto do mundo",tip:'Vista da Plaza de Armas do andar de cima. Cerveja artesanal e boa energia!',info:"Colado na praça. Susan e Richard recomendam o steak sandwich."}
+  ]},
+  {dia:'DIA 10',data:'07/09',title:'ChocoMuseu + Compras + Grande Jantar Final',tag:'tag-big',tagLabel:'Encerramento',acts:[
+    {time:'10:00–12:00',name:'Oficina no ChocoMuseo',local:'Workshop: Da Semente à Barra',transport:'Caminhada',tipb:'OPÇÃO: Visitar lojinhas charmosas de San Blas',info:'Experiência divertida e relaxante para o final da viagem. ~2 horas.'},
+    {time:'12:00–18:00',name:'Tarde Livre + Malas',local:'Últimas compras de alpaca e arrumação',transport:'Caminhada',info:'Feche as malas com calma para evitar correria no aeroporto.'},
+    {time:'19:30–22:00',name:'Grande Jantar — Chicha por Gastón Acurio ⭐',local:'O restaurante mais famoso de Cusco',tip:'⚠️ RESERVA OBRIGATÓRIA. Ceviche clássico ou Lomo Saltado. Pork belly imperdível.',transport:'Táxi ou Caminhada',info:'Encerra a viagem da forma mais perfeita possível.'}
+  ]},
+  {dia:'DIA 11',data:'08/09',title:'Check-out & Voo de Retorno para o Brasil',tag:'tag-normal',tagLabel:'Retorno',acts:[
+    {time:'Manhã',name:'Último Café e Check-out',local:'Café da manhã completo no hotel',info:'Deixe tudo pronto na noite anterior.'},
+    {time:'Conf. voo',name:'Transfer ao Aeroporto',local:'Hotel → Aeroporto de Cusco',transport:'Táxi ou transfer',info:'Chegar com 2h30 de antecedência para voos internacionais.'},
+    {time:'Embarque',name:'Voo de Retorno 🛫',local:'Cusco → Lima → São Paulo (Guarulhos)',transport:'Avião',info:'Fim do Roteiro Definitivo. Missão cumprida! Até a próxima aventura.'}
+  ]}
+];
+
+// ── BUILD RESTAURANTS ──────────────────────────────────────────────────────────
+function buildRestos() {
+  var grid = document.getElementById('restoGrid');
+  RESTOS.forEach(function(r) {
+    var card = document.createElement('div');
+    card.className = 'resto-card';
+
+    var imgHtml = r.img
+      ? '<img class="resto-img" src="'+r.img+'" alt="'+r.name+'" loading="lazy" onerror="this.style.display=\'none\';this.nextSibling.style.display=\'flex\'">'
+        + '<div class="resto-img-placeholder" style="display:none">'+r.emoji+'</div>'
+      : '<div class="resto-img-placeholder">'+r.emoji+'</div>';
+
+    card.innerHTML = imgHtml +
+      '<div class="resto-body">'+
+        '<div class="resto-day">'+r.day+'</div>'+
+        '<div class="resto-top">'+
+          '<div class="resto-name">'+r.name+'</div>'+
+          '<div class="resto-rating">⭐ '+r.rating+'</div>'+
+        '</div>'+
+        '<div class="resto-desc">'+r.desc+'</div>'+
+        '<div class="resto-meta">'+
+          '<div class="resto-meta-item">🕐 '+r.hours+'</div>'+
+          '<div class="resto-meta-item">📍 '+r.address+'</div>'+
+        '</div>'+
+        '<div style="background:rgba(201,168,76,.07);border:1px solid rgba(201,168,76,.15);border-radius:8px;padding:8px 10px;font-size:11px;color:#E8C97A;line-height:1.5;margin-bottom:12px">✦ '+r.tip+'</div>'+
+        '<div class="resto-actions">'+
+          '<a class="btn-maps" href="'+r.mapsUrl+'" target="_blank">📍 Abrir no Maps</a>'+
+          '<button class="btn-review" onclick="showReviews('+JSON.stringify(r.name)+')">💬 Ver avaliações</button>'+
+        '</div>'+
+      '</div>';
+
+    grid.appendChild(card);
+  });
+}
+
+function showReviews(name) {
+  var r = RESTOS.find(function(x){return x.name===name;});
+  if(!r) return;
+  document.getElementById('modalTitle').textContent = r.name;
+  var body = document.getElementById('modalBody');
+  body.innerHTML = '';
+  r.reviews.forEach(function(rev) {
+    var div = document.createElement('div');
+    div.className = 'review-item';
+    div.innerHTML = '<div class="review-stars">★★★★★</div>' + rev;
+    body.appendChild(div);
+  });
+  document.getElementById('modal').classList.add('open');
+}
+
+function closeModal() {
+  document.getElementById('modal').classList.remove('open');
+}
+
+document.getElementById('modal').addEventListener('click', function(e) {
+  if(e.target===this) closeModal();
+});
+
+// ── BUILD TIMELINE ─────────────────────────────────────────────────────────────
+function buildTimeline() {
+  var container = document.getElementById('timeline');
+  ITINERARY.forEach(function(day, idx) {
+    var group = document.createElement('div');
+    group.className = 'day-group reveal';
+
+    var header = document.createElement('div');
+    header.className = 'day-header' + (idx===0?' open':'');
+    header.innerHTML =
+      '<div class="day-dot"></div>'+
+      '<div style="display:flex;flex-direction:column;gap:2px;flex-shrink:0">'+
+        '<div class="day-num">'+day.dia+'</div>'+
+        '<div class="day-date">'+day.data+'</div>'+
+      '</div>'+
+      '<div class="day-title">'+day.title+'</div>'+
+      '<div class="day-tag '+day.tag+'">'+day.tagLabel+'</div>'+
+      '<div class="day-chevron">▼</div>';
+
+    var body = document.createElement('div');
+    body.className = 'day-body'+(idx===0?' open':'');
+
+    day.acts.forEach(function(act) {
+      var row = document.createElement('div');
+      row.className = 'activity';
+
+      var timeEl = document.createElement('div');
+      timeEl.className = 'act-time';
+      timeEl.textContent = act.time;
+
+      var content = document.createElement('div');
+      content.className = 'act-content';
+
+      var nameEl = document.createElement('div');
+      nameEl.className = 'act-name';
+      nameEl.textContent = act.name;
+      content.appendChild(nameEl);
+
+      if(act.local){var l=document.createElement('div');l.className='act-local';l.textContent=act.local;content.appendChild(l);}
+      if(act.tip){var t=document.createElement('div');t.className='act-tip';t.innerHTML='✦ '+act.tip;content.appendChild(t);}
+      if(act.tipb){var tb=document.createElement('div');tb.className='act-tipb';tb.innerHTML='↗ '+act.tipb;content.appendChild(tb);}
+      if(act.info){var i=document.createElement('div');i.className='act-info';i.innerHTML='ℹ️ '+act.info;content.appendChild(i);}
+
+      var badges=document.createElement('div');badges.className='act-badges';
+      if(act.guide){var g=document.createElement('div');g.className='badge badge-guide';g.textContent='👤 Guia: '+act.guide;badges.appendChild(g);}
+      if(act.transport){var tr=document.createElement('div');tr.className='badge badge-transport';tr.textContent='🚗 '+act.transport;badges.appendChild(tr);}
+      if(badges.children.length)content.appendChild(badges);
+
+      row.appendChild(timeEl);
+      row.appendChild(content);
+      body.appendChild(row);
+    });
+
+    header.addEventListener('click', function(){
+      var o=header.classList.contains('open');
+      header.classList.toggle('open',!o);
+      body.classList.toggle('open',!o);
+    });
+
+    group.appendChild(header);
+    group.appendChild(body);
+    container.appendChild(group);
+  });
+}
+
+// ── REVEAL ────────────────────────────────────────────────────────────────────
+function initReveal() {
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target);}});
+  },{threshold:0.08});
+  document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});
+}
+
+
+
+// ── TAB SWITCHING ─────────────────────────────────────────────────────────────
+function switchTab(name) {
+  document.querySelectorAll('.tab-panel').forEach(function(p){ p.classList.remove('active'); });
+  document.querySelectorAll('.tab-btn').forEach(function(b){ b.classList.remove('active'); });
+  document.getElementById('tab-' + name).classList.add('active');
+  document.querySelector('[onclick="switchTab(\''+name+'\')"]').classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+// ── BUDGET DATA ───────────────────────────────────────────────────────────────
+var BUDGET = [
+  {name:'Hospedagem (10 noites)', usd:1050, strat:'Centralizado em Cusco. Desconto por volume + Early Check-in de cortesia.', icon:'🏨'},
+  {name:'Logística Machu Picchu', usd:308, strat:'Estratégia híbrida: Ida no Econômico (Expedition) à noite + Volta no Panorâmico (Vistadome) durante o dia.', icon:'🚂'},
+  {name:'Ingressos & Atrações', usd:202, strat:'Boleto Turístico Integral + Machu Picchu + MAP + Catedral + Qorikancha.', icon:'🎫'},
+  {name:'Transporte Privado', usd:240, strat:'Carro privado nos dias críticos com mala e deslocamentos para estações.', icon:'🚗'},
+  {name:'Guias Privados', usd:180, strat:'Contratados direto nos monumentos principais. Evita pacotes de agência.', icon:'👤'},
+  {name:'Alimentação (10 dias)', usd:580, strat:'Menus do dia estratégicos nos almoços. Jantares livres para os especiais.', icon:'🍽️'},
+  {name:'Experiências Premium', usd:310, strat:'Jantar no Chicha, Oficina de Chocolate e Noite do Pisco — momentos insubstituíveis.', icon:'⭐'},
+  {name:'Tours de Montanha', usd:110, strat:'Comprados direto nas agências locais de Cusco. Evita intermediários online.', icon:'🏔️'},
+  {name:'Compras & Artesanato', usd:250, strat:'Foco em pratas legítimas em Pisac e alpacas originais em Chinchero.', icon:'🛍️'},
+  {name:'Fundo de Reserva', usd:250, strat:'Táxis locais, gorjetas, ATM e imprevistos. Nunca viaje sem reserva.', icon:'🆘'},
+  {name:'Cavalos / Tração Animal', usd:0, strat:'Zerado por empatia e respeito aos animais. Subida no ritmo do casal com bastões.', icon:'🐴'},
+];
+
+var TOTAL = 1740;
+
+function buildBudget() {
+  var bars = document.getElementById('budgetBars');
+  var cards = document.getElementById('budgetCards');
+  if (!bars || !cards) return;
+
+  var maxVal = Math.max.apply(null, BUDGET.map(function(b){return b.usd;}));
+
+  BUDGET.forEach(function(item) {
+    // Bar row
+    var row = document.createElement('div');
+    row.className = 'budget-bar-row';
+    var pct = maxVal > 0 ? Math.round((item.usd / maxVal) * 100) : 0;
+    row.innerHTML =
+      '<div class="budget-bar-label">' + item.icon + ' ' + item.name.split('(')[0].trim() + '</div>' +
+      '<div class="budget-bar-track"><div class="budget-bar-fill" style="width:0%" data-pct="'+pct+'"></div></div>' +
+      '<div class="budget-bar-val">$' + item.usd + '</div>';
+    bars.appendChild(row);
+
+    // Card
+    var card = document.createElement('div');
+    card.className = 'budget-card';
+    card.innerHTML =
+      '<div class="budget-card-top">' +
+        '<div class="budget-card-name">' + item.icon + ' ' + item.name + '</div>' +
+        '<div class="budget-card-usd">$' + item.usd + ' <span>USD</span></div>' +
+      '</div>' +
+      '<div class="budget-card-strat">' + item.strat + '</div>';
+    cards.appendChild(card);
+  });
+
+  // Animate bars when tab becomes visible
+  setTimeout(function() {
+    document.querySelectorAll('.budget-bar-fill').forEach(function(el) {
+      el.style.width = el.getAttribute('data-pct') + '%';
+    });
+  }, 100);
+}
+
+// ── CHECKLIST DATA ────────────────────────────────────────────────────────────
+var CHECKLIST = [
+  {
+    phase: 'Fase 1 — Imediatamente (Esta Semana)',
+    icon: '🚨',
+    items: [
+      'Trens para Machu Picchu: Comprar no site oficial (PeruRail ou IncaRail). Estratégia híbrida: Ida no Econômico (Expedition/Voyager) e Volta no Panorâmico (Vistadome/360°).',
+      'Hospedagem Base: Reservar hotéis de Cusco e Ollantaytambo. Solicitar Early Check-in no Dia 1.',
+      'Solicitar Cartão Global: Abrir conta Wise, Nomad ou C6 Global para dar tempo de o cartão físico chegar.'
+    ]
+  },
+  {
+    phase: 'Fase 2 — 2 Meses Antes do Embarque',
+    icon: '📅',
+    items: [
+      'Seguro Viagem com Cobertura de Altitude: Contratar apólice que cubra "atividades de aventura" e "altitude acima de 3.000m" — essencial para Humantay e Rainbow Mountain.',
+      'Consultar Médico / Farmácia: Solicitar receitas para remédios de altitude (Diamox) e preventivos para dores musculares pós-trilhas.',
+      'Verificar Documentos: RG (menos de 10 anos de emissão, bom estado) ou Passaporte com validade para todo o período da viagem.'
+    ]
+  },
+  {
+    phase: 'Fase 3 — 1 Mês Antes do Embarque',
+    icon: '📅',
+    items: [
+      'Reservas de Restaurantes Premium: Reservar online o jantar no Chicha por Gastón Acurio (Dia 10) e almoço no Cicciolina (Dia 6).',
+      'Definir Chip de Internet: eSIM virtual antes de sair do Brasil (conveniente) ou chip físico Claro/Movistar em Cusco no Dia 1.',
+      'Iniciar Compra de Moeda: Colocar saldo em dólares no cartão global aproveitando os dias de queda do câmbio.'
+    ]
+  },
+  {
+    phase: 'Fase 4 — 2 Semanas Antes do Embarque',
+    icon: '📅',
+    items: [
+      'Dólares em Espécie: Comprar $300–$400 USD em corretora física. Exigência: notas novas, limpas, sem rasgo, carimbo ou rasura.',
+      'Aviso de Viagem nos Cartões: Ativar aviso de viagem internacional no app do cartão de crédito tradicional (backup de emergência).',
+      'Bastões de Caminhada (Opcional): Pesquisar onde alugar bastões em Cusco — há dezenas de lojas perto da praça principal.'
+    ]
+  },
+  {
+    phase: 'Fase 5 — Véspera e Dia 1',
+    icon: '🎒',
+    items: [
+      'Check-in do Voo: Fazer o check-in online nas 48h antes do embarque.',
+      'Separar a Mala de Ataque: Organizar mochila menor (até 5kg) com o que vai para Aguas Calientes/Machu Picchu. Malas grandes ficam no depósito do hotel.',
+      'Agências Locais (Dia 1): Ao chegar em Cusco, ir à Av. El Sol para trocar dólares por Soles e fechar os tours de Humantay e Rainbow Mountain diretamente.'
+    ]
+  }
+];
+
+var checkState = {};
+try {
+  var savedCheck = localStorage.getItem('peruChecklist');
+  if (savedCheck) checkState = JSON.parse(savedCheck);
+} catch(e) {}
+
+function saveCheckState() {
+  try { localStorage.setItem('peruChecklist', JSON.stringify(checkState)); } catch(e) {}
+}
+
+function updateCheckProgress() {
+  var total = 0, done = 0;
+  Object.keys(checkState).forEach(function(k){ total++; if(checkState[k]) done++; });
+  // count all items
+  var allTotal = 0;
+  CHECKLIST.forEach(function(p){ allTotal += p.items.length; });
+  var allDone = Object.keys(checkState).filter(function(k){return checkState[k];}).length;
+
+  var fill = document.querySelector('.check-progress-fill');
+  var txt = document.querySelector('.check-progress-txt');
+  if (fill) fill.style.width = allTotal > 0 ? Math.round((allDone/allTotal)*100) + '%' : '0%';
+  if (txt) txt.textContent = allDone + ' / ' + allTotal + ' concluídos';
+
+  // Update phase counts
+  CHECKLIST.forEach(function(phase, pi) {
+    var doneInPhase = phase.items.filter(function(_, ii){ return checkState[pi+'-'+ii]; }).length;
+    var countEl = document.getElementById('phase-count-' + pi);
+    if (countEl) countEl.textContent = doneInPhase + '/' + phase.items.length;
+  });
+}
+
+function buildChecklist() {
+  var container = document.getElementById('checklistContainer');
+  if (!container) return;
+
+  // Progress bar
+  var prog = document.createElement('div');
+  prog.className = 'check-progress';
+  prog.innerHTML = '<div class="check-progress-bar"><div class="check-progress-fill" style="width:0%"></div></div><div class="check-progress-txt">0 / 0 concluídos</div>';
+  container.appendChild(prog);
+
+  CHECKLIST.forEach(function(phase, pi) {
+    var wrap = document.createElement('div');
+    wrap.className = 'check-phase';
+
+    var header = document.createElement('div');
+    header.className = 'check-phase-header';
+    header.innerHTML =
+      '<div class="check-phase-icon">' + phase.icon + '</div>' +
+      '<div class="check-phase-title">' + phase.phase + '</div>' +
+      '<div class="check-phase-count" id="phase-count-' + pi + '">0/' + phase.items.length + '</div>';
+    wrap.appendChild(header);
+
+    var list = document.createElement('div');
+    list.className = 'check-items';
+
+    phase.items.forEach(function(text, ii) {
+      var key = pi + '-' + ii;
+      var isDone = checkState[key] === true;
+
+      var item = document.createElement('div');
+      item.className = 'check-item' + (isDone ? ' checked' : '');
+      item.innerHTML =
+        '<div class="check-box">' + (isDone ? '✓' : '') + '</div>' +
+        '<div class="check-text">' + text + '</div>';
+
+      item.addEventListener('click', function() {
+        checkState[key] = checkState[key] !== true;
+        var done = checkState[key];
+        if (done) { item.classList.add('checked'); } else { item.classList.remove('checked'); }
+        var box = item.querySelector('.check-box');
+        box.textContent = done ? '✓' : '';
+        saveCheckState();
+        updateCheckProgress();
+      });
+
+      list.appendChild(item);
+    });
+
+    wrap.appendChild(list);
+    container.appendChild(wrap);
+  });
+
+  updateCheckProgress();
+}
+
+// ── INIT ─────────────────────────────────────────────────────────────────────
+document.addEventListener('DOMContentLoaded', function() {
+  buildRestos();
+  buildTimeline();
+  buildBudget();
+  buildChecklist();
+  buildHospedagem();
+  setTimeout(initReveal, 100);
+
+  // Animate budget bars when gastos tab is clicked
+  document.querySelector('[onclick="switchTab(\'gastos\')"]').addEventListener('click', function() {
+    setTimeout(function() {
+      document.querySelectorAll('.budget-bar-fill').forEach(function(el) {
+        el.style.width = el.getAttribute('data-pct') + '%';
+      });
+    }, 50);
+  });
+});
+
+
+// ── HOSPEDAGEM DATA ───────────────────────────────────────────────────────────
+var HOSPEDAGEM = [
+  {
+    dest: 'Cusco',
+    emoji: '🏔️',
+    sub: 'Centro Histórico · Base principal da viagem',
+    nights: '8 noites (Dias 1–2 e 4–10)',
+    mapLat: -13.5170, mapLng: -71.9785,
+    tip: '✦ Priorize hotéis no Centro Histórico para tudo ser a pé. Confirme o Early Check-in ao reservar — essencial no Dia 1 para a aclimatação.',
+    hotels: [
+      {
+        name: 'Palacio del Inka',
+        badge: 'luxury', badgeLabel: '⭐ Luxo',
+        emoji: '🏛️',
+        rating: '4.8', reviews: 5326,
+        addr: 'Santo Domingo 259, Cusco',
+        price: '$180–320/noite',
+        highlight: 'Hotel histórico DESLUMBRANTE. Edificado sobre o Qorikancha inca. Café da manhã espetacular, staff excepcional. O mais bonito de Cusco.',
+        mapsUrl: 'https://maps.google.com/?q=-13.519626899999999,-71.9749677',
+        bookingUrl: 'https://www.booking.com/hotel/pe/palacio-del-inka.html'
+      },
+      {
+        name: 'ANDENES by Mountain Lodges',
+        badge: 'top', badgeLabel: '🏅 Top Custo',
+        emoji: '🌿',
+        rating: '4.5', reviews: 104,
+        addr: 'Choqechaka 176, Centro Histórico',
+        price: '$90–150/noite',
+        highlight: 'Pequeno e charmoso, a 5 min da Plaza de Armas. Café da manhã rico e delicioso, chás gratuitos no lobby. Água filtrada 24h. Upgrade de quarto frequente.',
+        mapsUrl: 'https://maps.google.com/?q=-13.5150688,-71.9760525',
+        bookingUrl: 'https://www.booking.com/hotel/pe/andenes-mountain-lodges-peru.html'
+      },
+      {
+        name: 'Abittare Hotel Cusco',
+        badge: 'budget', badgeLabel: '💚 Melhor Preço',
+        emoji: '☕',
+        rating: '4.5', reviews: 324,
+        addr: 'Santo Domingo 263, Cusco',
+        price: '$65–110/noite',
+        highlight: 'Boutique charmoso com pátio ao ar livre e lareira. Próximo ao Qorikancha. Café de cappuccino no pátio. Ótima relação preço-qualidade. Staff surpreendentemente atencioso.',
+        mapsUrl: 'https://maps.google.com/?q=-13.5196153,-71.9756298',
+        bookingUrl: 'https://www.booking.com/hotel/pe/abittare-cusco.html'
+      }
+    ]
+  },
+  {
+    dest: 'Aguas Calientes',
+    emoji: '🚂',
+    sub: 'Machu Picchu Pueblo · Pernoite estratégico antes do santuário',
+    nights: '1 noite (Dia 2 → Dia 3)',
+    mapLat: -13.1545, mapLng: -72.5252,
+    tip: '⚠️ Aguas Calientes é cara para o que oferece. O objetivo é apenas dormir bem antes de Machu Picchu — não precisa de luxo. Evite hotéis colados na linha do trem (barulho intenso desde as 5h).',
+    hotels: [
+      {
+        name: 'DON FELI HOUSE',
+        badge: 'budget', badgeLabel: '💚 Melhor Preço',
+        emoji: '🏡',
+        rating: '4.7', reviews: 17,
+        addr: 'Ave Pachacutec 306, Aguas Calientes',
+        price: '$45–75/noite',
+        highlight: 'Pequeno, limpo e com localização perfeita — na fila do ônibus para Machu Picchu. Dono Feliciano é extremamente prestativo. Melhor custo-benefício da cidade.',
+        mapsUrl: 'https://maps.google.com/?q=-13.154577,-72.5246524',
+        bookingUrl: 'https://www.booking.com/hotel/pe/don-feli-house.html'
+      },
+      {
+        name: 'Mantu Hotel',
+        badge: 'top', badgeLabel: '🏅 Recomendado',
+        emoji: '🌄',
+        rating: '4.3', reviews: 184,
+        addr: 'Antisuyo 114, Aguas Calientes',
+        price: '$60–95/noite',
+        highlight: 'Café incluso servido às 5h para quem vai cedo ao santuário. Café anexo conveniente após o trem. Staff busca na estação. Aquecedor disponível nos quartos.',
+        mapsUrl: 'https://maps.google.com/?q=-13.1546153,-72.5252371',
+        bookingUrl: 'https://www.booking.com/hotel/pe/mantu.html'
+      },
+      {
+        name: "Catari's House",
+        badge: 'budget', badgeLabel: '💚 Econômico',
+        emoji: '🏘️',
+        rating: '4.3', reviews: 212,
+        addr: 'Ca. Chaska Tika 106, Aguas Calientes',
+        price: '$40–65/noite',
+        highlight: 'Boa localização longe da linha do trem (silencioso). Café anexo abre muito cedo. 5 min do ponto do ônibus para Machu Picchu. Guardam bagagem sem problema.',
+        mapsUrl: 'https://maps.google.com/?q=-13.1565485,-72.5233475',
+        bookingUrl: 'https://www.booking.com/hotel/pe/catari-s-house.html'
+      }
+    ]
+  },
+  {
+    dest: 'Ollantaytambo',
+    emoji: '⭐',
+    sub: 'Vale Sagrado · A "cidade inca viva" · Céu estrelado perfeito',
+    nights: '1 noite (Dia 3 → Dia 4)',
+    mapLat: -13.2585, mapLng: -72.2628,
+    tip: '✦ Ollantaytambo é uma das melhores surpresas da viagem. Fique perto da praça principal para a experiência de observação de estrelas à noite — um dos céus mais limpos do mundo.',
+    hotels: [
+      {
+        name: 'Andenes Del Inca Hotel',
+        badge: 'top', badgeLabel: '🏅 Top Escolha',
+        emoji: '🌌',
+        rating: '4.9', reviews: 84,
+        addr: 'Próximo à Estação de Trem, Ollantaytambo',
+        price: '$70–120/noite',
+        highlight: 'Avaliação quase perfeita. Silencioso e aconchegante. Próximo ao trem e à praça. Café da manhã completo e feito na hora. Walter na recepção é excepcional. Ambiente perfeito para o céu estrelado.',
+        mapsUrl: 'https://maps.google.com/?q=-13.2563125,-72.2634375',
+        bookingUrl: 'https://www.booking.com/hotel/pe/andenes-del-inca.html'
+      },
+      {
+        name: 'Miski Samay Domo Boutique',
+        badge: 'luxury', badgeLabel: '⭐ Experiência',
+        emoji: '🔭',
+        rating: '5.0', reviews: 46,
+        addr: 'Yanahuara, Urubamba (15 min)',
+        price: '$120–200/noite',
+        highlight: '5 estrelas perfeitas. Domo com vista panorâmica para o Vale, alpacas no local, jacuzzi privativo ao ar livre e café da manhã entregue no quarto. Uma experiência única no Vale Sagrado.',
+        mapsUrl: 'https://maps.google.com/?q=-13.2636051,-72.18946129999999',
+        bookingUrl: 'https://www.booking.com/hotel/pe/miski-samay-domo-boutique.html'
+      },
+      {
+        name: 'Spirit of the River Lodge',
+        badge: 'luxury', badgeLabel: '🌿 Natureza',
+        emoji: '🏞️',
+        rating: '5.0', reviews: 75,
+        addr: 'Camino Real, Urubamba (20 min)',
+        price: '$150–250/noite',
+        highlight: 'Às margens do Rio Urubamba. Sauna, massagem sobre o rio, café orgânico. Dorme com o som do rio. Rudi e Claudia são anfitriões incríveis. Ideal para quem quer descanso total após Machu Picchu.',
+        mapsUrl: 'https://maps.google.com/?q=-13.288747299999999,-72.1498238',
+        bookingUrl: 'https://www.booking.com/hotel/pe/spirit-of-the-river-lodge.html'
+      }
+    ]
+  }
+];
+
+function buildHospedagem() {
+  var container = document.getElementById('hospedagemContainer');
+  if (!container) return;
+
+  HOSPEDAGEM.forEach(function(dest) {
+    var section = document.createElement('div');
+    section.className = 'hosp-dest';
+
+    // Header
+    section.innerHTML +=
+      '<div class="hosp-dest-header">' +
+        '<div class="hosp-dest-emoji">' + dest.emoji + '</div>' +
+        '<div class="hosp-dest-info">' +
+          '<div class="hosp-dest-name">' + dest.dest + '</div>' +
+          '<div class="hosp-dest-sub">' + dest.sub + '</div>' +
+        '</div>' +
+        '<div class="hosp-dest-nights">' + dest.nights + '</div>' +
+      '</div>';
+
+    // Map
+    var mapDiv = document.createElement('div');
+    mapDiv.className = 'hosp-map';
+    mapDiv.innerHTML = '<iframe loading="lazy" src="https://maps.google.com/maps?q=' +
+      dest.mapLat + ',' + dest.mapLng +
+      '&z=15&output=embed&hl=pt" allowfullscreen></iframe>';
+    section.appendChild(mapDiv);
+
+    // Tip
+    section.innerHTML += '<div class="hosp-tip">' + dest.tip + '</div>';
+
+    // Hotel grid
+    var grid = document.createElement('div');
+    grid.className = 'hosp-grid';
+
+    dest.hotels.forEach(function(h) {
+      var card = document.createElement('div');
+      card.className = 'hosp-card';
+      card.innerHTML =
+        '<div class="hosp-card-img">' +
+          '<span class="hosp-card-badge badge-' + h.badge + '">' + h.badgeLabel + '</span>' +
+          h.emoji +
+        '</div>' +
+        '<div class="hosp-card-body">' +
+          '<div class="hosp-card-top">' +
+            '<div class="hosp-card-name">' + h.name + '</div>' +
+            '<div class="hosp-card-rating">⭐ ' + h.rating + ' <span style="color:var(--muted);font-weight:400;font-size:10px">(' + h.reviews + ')</span></div>' +
+          '</div>' +
+          '<div class="hosp-card-addr">📍 ' + h.addr + '</div>' +
+          '<div class="hosp-card-price">💰 ' + h.price + ' por quarto</div>' +
+          '<div class="hosp-card-review">' + h.highlight + '</div>' +
+          '<div class="hosp-card-actions">' +
+            '<a class="btn-hosp-maps" href="' + h.mapsUrl + '" target="_blank">📍 Ver no Maps</a>' +
+            '<a class="btn-booking" href="' + h.bookingUrl + '" target="_blank">🔍 Booking</a>' +
+          '</div>' +
+        '</div>';
+      grid.appendChild(card);
+    });
+
+    section.appendChild(grid);
+    container.appendChild(section);
+  });
+}
+
+</script>
+<!-- TAB: HOSPEDAGEM -->
+<div class="tab-panel" id="tab-hospedagem">
+<div class="main">
+  <div class="section-heading" style="margin-top:40px">
+    <h2>Onde Ficar</h2><div class="section-line"></div>
+  </div>
+  <p style="font-size:13px;color:var(--muted);margin-bottom:32px;line-height:1.7">Você ficará em <strong style="color:var(--cream)">3 destinos</strong> ao longo da viagem. Abaixo as melhores opções pesquisadas para cada local, com avaliações reais, faixa de preço e link direto para o mapa.</p>
+  <div id="hospedagemContainer"></div>
+</div>
+</div><!-- /tab-hospedagem -->
+
+</body>
+</html>
